@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Дворец торжеств Han Shatyr: банкетный зал до 450 гостей, VIP-зал, VIP-кабинка, меню и расчет банкета."
+    >
+    <title>Han Shatyr - Дворец Торжеств</title>
+    <link rel="preload" href="assets/poster.png" as="image">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <div class="top-strip">
+        <a class="brand" href="#hero" aria-label="Han Shatyr">
+          <span class="brand__mark">HS</span>
+          <span class="brand__text">
+            <strong>Han Shatyr</strong>
+            <span data-i18n="brandSub">Дворец торжеств</span>
+          </span>
+        </a>
+
+        <div class="site-search" role="search">
+          <input
+            id="siteSearch"
+            type="search"
+            autocomplete="off"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="Найти зал, меню или FAQ"
+            aria-label="Поиск по сайту"
+          >
+          <div class="search-results" id="searchResults" hidden></div>
+        </div>
+
+        <div class="header-actions">
+          <div class="language-switch" aria-label="Выбор языка">
+            <button class="lang-btn is-active" type="button" data-lang="ru">RU</button>
+            <button class="lang-btn" type="button" data-lang="kz">KZ</button>
+          </div>
+          <a class="call-link" href="#contacts" data-contact="phone">
+            <span aria-hidden="true">&#9742;</span>
+            <strong data-i18n="call">Позвонить</strong>
+          </a>
+        </div>
+      </div>
+
+      <nav class="section-nav" aria-label="Основная навигация">
+        <a href="#hero" class="nav-link is-active" data-section-link="hero" data-i18n="navHero">Главная</a>
+        <a href="#halls" class="nav-link" data-section-link="halls" data-i18n="navHalls">Залы</a>
+        <a href="#menu" class="nav-link" data-section-link="menu" data-i18n="navMenu">Меню</a>
+        <a href="#calculator" class="nav-link" data-section-link="calculator" data-i18n="navCalc">Калькулятор</a>
+        <a href="#faq" class="nav-link" data-section-link="faq" data-i18n="navFaq">FAQ</a>
+        <a href="#contacts" class="nav-link" data-section-link="contacts" data-i18n="navContacts">Адрес</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="hero" data-section="hero">
+        <video class="hero__media" poster="assets/poster.png" autoplay muted loop playsinline aria-label="Видео торжества Han Shatyr">
+          <source src="assets/hero-video.mp4" type="video/mp4">
+        </video>
+        <div class="hero__overlay"></div>
+        <div class="hero__inner">
+          <p class="eyebrow" data-i18n="heroEyebrow">Дворец Торжеств Han Shatyr</p>
+          <h1 data-i18n="heroTitle">Han Shatyr - место вашего незабываемого дня.</h1>
+          <p class="hero__lead" data-i18n="heroLead">
+            Пространство для свадеб, құдалық, ұзату, шілдехана и больших семейных торжеств.
+          </p>
+          <div class="fact-row" aria-label="Краткие факты">
+            <span data-i18n="factCapacity">До 450 человек</span>
+            <span data-i18n="factHalls">3 уникальных зала</span>
+            <span data-i18n="factCenter">Расположен в центре</span>
+          </div>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#calculator" data-i18n="heroCalc">Рассчитать банкет</a>
+            <a class="button button--ghost" href="#halls" data-i18n="heroHalls">Выбрать зал</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section halls-section" id="halls" data-section="halls">
+        <div class="section__head">
+          <p class="eyebrow" data-i18n="hallsEyebrow">Наши залы</p>
+          <h2 data-i18n="hallsTitle">Выберите формат торжества</h2>
+          <p data-i18n="hallsLead">Три пространства для разных сценариев: от камерной семейной встречи до большого банкета.</p>
+        </div>
+        <div class="hall-carousel" id="hallCarousel" aria-live="polite"></div>
+      </section>
+
+      <section class="section menu-section" id="menu" data-section="menu">
+        <div class="section__head">
+          <p class="eyebrow" data-i18n="menuEyebrow">Банкетное меню</p>
+          <h2 data-i18n="menuTitle">Прозрачные пакеты по цене на гостя</h2>
+          <p data-i18n="menuLead">Откройте пакет и посмотрите состав меню по основным категориям.</p>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+        <aside class="notice">
+          <strong data-i18n="noticeTitle">Мясо и напитки от заказчика</strong>
+          <span data-i18n="noticeText">Эта деталь учитывается отдельно при финальном согласовании банкета.</span>
+        </aside>
+      </section>
+
+      <section class="section calculator-section" id="calculator" data-section="calculator">
+        <div class="calculator-layout">
+          <div class="section__head section__head--left">
+            <p class="eyebrow" data-i18n="calcEyebrow">Расчет расходов</p>
+            <h2 data-i18n="calcTitle">Посчитайте ориентировочную сумму</h2>
+            <p data-i18n="calcLead">Введите количество гостей и выберите пакет меню. Расчет можно сразу отправить администратору.</p>
+          </div>
+
+          <form class="calculator" id="calculatorForm">
+            <label class="field">
+              <span data-i18n="guestsLabel">Количество гостей</span>
+              <input id="guestCount" name="guestCount" type="number" min="1" max="450" value="150" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span data-i18n="packageLabel">Тип меню</span>
+              <select id="menuPackage" name="menuPackage"></select>
+            </label>
+            <output class="total" id="totalOutput" for="guestCount menuPackage">
+              <span data-i18n="totalLabel">Ориентировочная сумма</span>
+              <strong>1 275 000 тг</strong>
+            </output>
+            <a class="button button--primary button--wide" id="sendEstimate" href="#" target="_blank" rel="noreferrer" data-i18n="sendEstimate">
+              Отправить этот расчет Админу
+            </a>
+          </form>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="faq" data-section="faq">
+        <div class="section__head">
+          <p class="eyebrow" data-i18n="faqEyebrow">FAQ</p>
+          <h2 data-i18n="faqTitle">Часто задаваемые вопросы</h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </section>
+
+      <section class="section contacts-section" id="contacts" data-section="contacts">
+        <div class="contacts-layout">
+          <div>
+            <p class="eyebrow" data-i18n="contactsEyebrow">Адрес и социальные сети</p>
+            <h2 data-i18n="contactsTitle">Свяжитесь с Han Shatyr</h2>
+            <p class="contacts-copy" data-i18n="contactsLead">
+              Откройте карту, посмотрите видео мероприятий или отправьте расчет администратору.
+            </p>
+            <div class="contact-actions">
+              <a class="button button--primary" href="https://www.instagram.com/hanshatyr_restaurant?igsh=bTc3Z2l2M3Y3bnlx" target="_blank" rel="noreferrer">Instagram</a>
+              <a class="button button--ghost" href="#contacts" rel="noreferrer" data-social="tiktok">TikTok</a>
+              <a class="button button--ghost" href="https://2gis.kz/search/Han%20Shatyr%20restaurant" target="_blank" rel="noreferrer">2GIS</a>
+            </div>
+          </div>
+          <div class="map-shell" aria-label="Карта 2GIS">
+            <iframe
+              title="Han Shatyr в 2GIS"
+              src="https://2gis.kz/search/Han%20Shatyr%20restaurant"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <img src="assets/map-preview.png" alt="" aria-hidden="true">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="mobile-cta" aria-label="Быстрые действия">
+      <a href="#menu" class="mobile-cta__button" data-i18n="mobileMenu">Посмотреть меню</a>
+      <a href="#" class="mobile-cta__button mobile-cta__button--accent" id="mobileReserve" target="_blank" rel="noreferrer" data-i18n="mobileReserve">
+        Забронировать
+      </a>
+    </div>
+
+    <dialog class="hall-dialog" id="hallDialog">
+      <button class="dialog-close" type="button" id="closeDialog" aria-label="Закрыть">Close</button>
+      <img id="dialogImage" alt="">
+      <video id="dialogVideo" controls playsinline></video>
+      <div class="dialog-copy">
+        <p class="eyebrow" id="dialogCapacity"></p>
+        <h3 id="dialogTitle"></h3>
+        <p id="dialogDescription"></p>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
